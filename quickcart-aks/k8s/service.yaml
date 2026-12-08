@@ -1,0 +1,12 @@
+# Service: one stable internal address for the QuickCart pods
+apiVersion: v1
+kind: Service
+metadata:
+  name: quickcart-web
+spec:
+  type: ClusterIP                              # internal only - users come in through the Ingress
+  selector:
+    app: quickcart-web                         # send traffic to pods with this label
+  ports:
+    - port: 80                                 # the Service listens on 80
+      targetPort: 8000                         # forwards to the container's port 8000

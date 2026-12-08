@@ -1,0 +1,24 @@
+# Ingress (step 2): your domain + HTTPS certificate from Let's Encrypt
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: quickcart-web
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod     # ask cert-manager for a certificate
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts:
+        - pallavicart.store               # CHANGE to your domain
+      secretName: quickcart-tls                # cert-manager stores the certificate in this Secret
+  rules:
+    - host: pallavicart.store             # CHANGE to your domain
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: quickcart-web
+                port:
+                  number: 80

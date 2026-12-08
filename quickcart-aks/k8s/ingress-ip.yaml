@@ -1,0 +1,17 @@
+# Ingress (step 1): reach QuickCart through the NGINX ingress controller's public IP
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: quickcart-web
+spec:
+  ingressClassName: nginx                      # handled by the NGINX ingress controller
+  rules:
+    - http:                                    # no host -> any request to the IP matches
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: quickcart-web
+                port:
+                  number: 80
